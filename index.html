@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>REALITY X — SOCKS5 Lab</title>
+<style>
+:root{color-scheme:dark;font-family:Inter,system-ui,sans-serif;background:#080d18;color:#edf3ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#172d50 0,transparent 35%),#080d18;min-height:100vh}
+main{max-width:920px;margin:auto;padding:34px 20px 60px}.tag{color:#69d7ff;letter-spacing:.18em;font-size:.75rem;font-weight:800}
+h1{font-size:clamp(2.2rem,8vw,4.3rem);margin:.4rem 0}h1 span{color:#69d7ff}
+.lead{color:#aebdd3;max-width:650px;line-height:1.7}.panel{background:#111b2b;border:1px solid #263a55;border-radius:18px;padding:22px;margin-top:22px}
+h2{font-size:1.2rem;margin-top:0}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.step{background:#0b1422;border:1px solid #263a55;padding:15px;border-radius:12px}.num{color:#69d7ff;font-weight:800}
+button{background:#69d7ff;color:#07111d;border:0;border-radius:10px;padding:12px 17px;font-weight:800;font-size:1rem;cursor:pointer}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#050a12;padding:16px;border-radius:10px;color:#9ce8ff;line-height:1.6}
+.note{color:#9fb0c8;font-size:.9rem;line-height:1.6}footer{color:#71839e;margin-top:28px;font-size:.8rem}
+</style>
+</head>
+<body><main>
+<div class="tag">NETWORKING EDUCATION • BROWSER DEMO</div>
+<h1>REALITY <span>X</span></h1>
+<p class="lead">A small interactive lab for learning how the SOCKS5 greeting works. Explore the sample bytes locally in this page — no proxy connection is made and no traffic is routed.</p>
+<section class="panel"><h2>SOCKS5 in three ideas</h2>
+<div class="steps">
+<div class="step"><div class="num">01 / Client greeting</div><p>The client announces SOCKS version 5 and the authentication methods it supports.</p></div>
+<div class="step"><div class="num">02 / Server choice</div><p>A SOCKS5 server selects one offered method, or rejects the offered methods.</p></div>
+<div class="step"><div class="num">03 / Request</div><p>In a real protocol session, a client can then send a command and destination address.</p></div>
+</div></section>
+<section class="panel"><h2>Inspect a sample greeting</h2>
+<p class="note">This button only displays an example byte sequence. It does not open a socket or contact a server.</p>
+<button id="show">Show sample bytes</button><pre id="output" aria-live="polite">Press the button to display the example.</pre>
+</section>
+<section class="panel"><h2>What the bytes mean</h2>
+<p><strong>05</strong> — SOCKS protocol version 5.</p>
+<p><strong>01</strong> — one authentication method follows.</p>
+<p><strong>00</strong> — the example method is “no authentication”. This is shown for protocol education only; it is not a security recommendation for a real service.</p>
+</section>
+<section class="panel"><h2>Safety and scope</h2>
+<p class="note">This project is an offline educational demonstration. It is not a working proxy, VPN, tunnel, or way to evade network restrictions. Do not enter passwords, private keys, or personal information here.</p>
+</section>
+<footer>REALITY X SOCKS5 LAB • Educational demo</footer>
+</main>
+<script>
+document.getElementById('show').addEventListener('click',function(){
+ document.getElementById('output').textContent='Client greeting (example):\n05 01 00\n\n05 = SOCKS version 5\n01 = number of methods offered\n00 = no-authentication method';
+});
+</script></body></html>
